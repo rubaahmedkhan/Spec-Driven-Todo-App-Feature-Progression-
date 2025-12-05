@@ -1,0 +1,171 @@
+# 📝 Todo App – Feature Progression & Phase I Implementation
+**From CLI Script → AI-Powered Distributed System**
+
+## 🚀 Project Theme
+This project explores how a simple todo application evolves from a basic CLI script into a cloud-native, AI-assisted distributed system.  
+Students will act as **Product Architects**, using AI tools (Claude Code + Spec-Kit Plus) to design and build features step-by-step.
+
+
+# 🧩 Project Overview
+This project simulates **real-world software evolution**.  
+You will begin with a simple CLI todo app, then progressively build more complex features across multiple phases until it becomes a fully distributed cloud-native system.
+
+---
+
+# ⭐ Feature Progression
+
+## 🔰 Basic Level (Core Essentials)
+These features form the foundation of the project:
+
+- **Add Task** – Create new todo items  
+- **Delete Task** – Remove tasks from the list  
+- **Update Task** – Modify task details  
+- **View Task List** – Display all tasks  
+- **Mark as Complete** – Toggle completion status  
+
+---
+
+## 🧭 Intermediate Level (Organization & Usability)
+These features improve user experience and organization:
+
+- **Priorities & Tags/Categories** (High/Medium/Low, Work/Home)  
+- **Search & Filter** (Keyword, status, priority, date)  
+- **Sort Tasks** (Due date, priority, alphabetical)
+
+---
+
+## 🤖 Advanced Level (Intelligent Features)
+These features provide automation and smart behavior:
+
+- **Recurring Tasks** – Automatically reschedule repeated tasks  
+- **Due Dates & Reminders** – Time-based notifications and alerts  
+
+---
+
+# 🏗 Phase Breakdown
+| Phase | Description |
+|-------|-------------|
+| **Phase I** | In-memory CLI todo app built with Claude Code + Spec-Kit Plus |
+| **Phase II** | Local database + API implementation |
+| **Phase III** | Dockerized microservice architecture |
+| **Phase IV** | Distributed cloud-native architecture |
+| **Phase V** | AI-driven autonomous features |
+
+> ⚠️ This README focuses only on **Phase I**.
+
+---
+
+# 🟦 Phase I: In-Memory Python Console App
+
+## 🎯 Objectives
+Phase I focuses on creating a **command-line todo app** that stores tasks in memory. You will follow **spec-driven development**, using AI tools instead of manually writing boilerplate code.
+
+---
+
+## 📌 Requirements
+
+### ✔ Implement all 5 Basic Level features:
+1. Add Task  
+2. Delete Task  
+3. Update Task  
+4. View Tasks  
+5. Mark Complete / Incomplete  
+
+### ✔ Spec-Driven Development
+- Write a **spec file for every feature**  
+- Store specs inside `/specs_history/`  
+- Use Claude Code for generating Python code  
+- Maintain clean, readable code  
+
+### ✔ Clean Project Structure
+- Separate folders for `models`, `services`, and `cli`  
+- Follow good coding practices
+
+---
+
+## 🛠 Technology Stack
+| Tool | Purpose |
+|------|---------|
+| **UV** | Dependency & environment manager |
+| **Python 3.13+** | Primary programming language |
+| **Claude Code** | AI-powered code generation |
+| **Spec-Kit Plus** | AI-driven specification system |
+
+---
+
+# 📦 Deliverables
+Your GitHub repository must contain the following:
+
+### 📁 Required Files & Folders
+/src → Python source code
+/specs_history → All feature specification files
+README.md → Setup & usage documentation
+CLAUDE.md → Claude Code instructions
+CONSTITUTION.md → System rules & dev principles
+
+
+---
+
+# 🤝 How To Work Using Claude Code & Spec-Kit Plus
+
+## 1️⃣ Write Feature Specs
+Each feature must have a spec file such as:
+
+- `spec_add_task.md`
+- `spec_update_task.md`
+- `spec_mark_complete.md`  
+- etc.
+
+Each spec must include:
+
+- Feature purpose  
+- Inputs & outputs  
+- Validation rules  
+- Error handling  
+- Expected behavior  
+
+## 2️⃣ Give Specs to Claude Code
+Claude Code will:
+
+- Generate Python classes  
+- Produce service functions  
+- Build CLI menus  
+- Ensure feature compliance with your specs  
+
+## 3️⃣ Test & Refine
+If behavior does not match the spec:
+
+- Update spec  
+- Regenerate code  
+- Re-test  
+
+> **This cycle continues until the app meets the specification.**
+
+---
+
+# 🧱 Project Folder Structure
+A recommended structure:
+
+todo-app/
+│
+├── README.md
+├── CLAUDE.md
+├── CONSTITUTION.md
+│
+├── src/
+│ ├── main.py
+│ ├── models/
+│ │ └── task.py
+│ ├── services/
+│ │ └── task_service.py
+│ └── cli/
+│ └── menu.py
+│
+└── specs_history/
+├── spec_add_task.md
+├── spec_delete_task.md
+├── spec_update_task.md
+├── spec_view_tasks.md
+└── spec_mark_complete.md
+
+
