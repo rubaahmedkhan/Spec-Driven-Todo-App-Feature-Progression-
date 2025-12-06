@@ -93,6 +93,69 @@ Phase I focuses on creating a **command-line todo app** that stores tasks in mem
 
 ---
 
+# 🏃 Quick Start - Running the Todo App
+
+## Prerequisites
+
+- Python 3.13+ installed
+- UV package manager installed
+
+## Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd "Todo App Feature Progression"
+
+# Create virtual environment with UV
+uv venv
+
+# Activate virtual environment
+# On Windows:
+.venv\Scripts\activate
+# On macOS/Linux:
+source .venv/bin/activate
+```
+
+## Running the Application
+
+```bash
+# Run the todo app
+python main.py
+```
+
+## Quick Tutorial
+
+### Basic Operations
+1. **View Tasks** - Select option 1 to see your task list
+2. **Add Task** - Select option 2, enter description, priority (H/M/L), and category
+3. **Mark Complete** - Select option 3 and enter the task ID
+4. **Update Task** - Select option 4, enter task ID and new description
+5. **Delete Task** - Select option 5, enter task ID and confirm
+
+### Intermediate Features
+6. **Update Priority** - Select option 6 to change a task's priority (High/Medium/Low)
+7. **Update Category** - Select option 7 to change a task's category (Work/Personal/etc.)
+8. **Search & Filter** - Select option 8 to:
+   - Search by keyword
+   - Filter by status (complete/incomplete)
+   - Filter by priority level
+   - Filter by category
+9. **Sort Tasks** - Select option 9 to sort by:
+   - Priority (High→Low or Low→High)
+   - Category (A-Z or Z-A)
+   - Creation date (newest/oldest first)
+   - Description (A-Z or Z-A)
+10. **Exit** - Select option 10 to quit (all tasks will be lost)
+
+**Note**: This is Phase I - tasks are stored in memory only and will be lost when you exit the application.
+
+For detailed usage instructions:
+- Basic Level: `specs/001-basic-core-essentials/quickstart.md`
+- Intermediate Level: `specs/002-intermediate-organization/quickstart.md`
+
+---
+
 # 📦 Deliverables
 Your GitHub repository must contain the following:
 
