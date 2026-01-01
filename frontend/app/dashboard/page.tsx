@@ -1,0 +1,101 @@
+'use client'
+
+// ============================================================================
+// Dashboard Page
+// ============================================================================
+
+import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
+import { Button } from '@/components/ui/Button'
+import { Loading } from '@/components/ui/Loading'
+import { ErrorMessage } from '@/components/ui/ErrorMessage'
+import { TaskList } from '@/components/tasks/TaskList'
+import { CreateTask } from '@/components/tasks/CreateTask'
+import { apiClient } from '@/lib/api'
+import { getSession, clearSession } from '@/lib/auth'
+import type { Task, User } from '@/lib/types'
+
+export default function DashboardPage() {
+  const router = useRouter()
+  const [user, setUser] = useState<User | null>(null)
+  const [tasks, setTasks] = useState<Task[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  // Check authentication and load user data
+  useEffect(() => {
+    loadUserData()
+  }, [])
+
+  const loadUserData = async () => {
+    const session = await getSession()
+    if (!session) {
+      router.push('/login')
+      return
+    }
+
+    setUser(session.user)
+    await loadTasks()
+  }
+
+  const loadTasks = async () => {
+    setIsLoading(true)
+    const response = await apiClient.getTasks()
+    setIsLoading(false)
+
+    if (response.error) {
+      setError(response.error.detail)
+      return
+    }
+
+    setTasks(response.data || [])
+  }
+
+  const handleLogout = async () => {
+    await apiClient.logout()
+    clearSession()
+    router.push('/')
+  }
+
+  if (isLoading) {
+    return <Loading fullScreen text="Loading your tasks..." />
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+              {user && (
+                <p className="text-sm text-gray-600 mt-1">Welcome, {user.email}</p>
+              )}
+            </div>
+            <Button variant="ghost" onClick={handleLogout}>
+              Log Out
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        {error && (
+          <ErrorMessage
+            message={error}
+            onRetry={() => window.location.reload()}
+          />
+        )}
+
+        {!error && (
+          <>
+            <CreateTask onTaskCreated={loadTasks} />
+            <TaskList tasks={tasks} onTasksChange={loadTasks} />
+          </>
+        )}
+      </main>
+    </div>
+  )
+}

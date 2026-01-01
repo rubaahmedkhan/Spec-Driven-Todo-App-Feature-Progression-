@@ -1,0 +1,462 @@
+openapi: 3.0.0
+info:
+  title: Todo API - Frontend Contract
+  version: 1.0.0
+  description: |
+    REST API contract for frontend-backend communication in the Todo application.
+    This specification defines the endpoints that the Next.js frontend will consume
+    from the FastAPI backend, including authentication, task CRUD operations, and
+    error handling patterns.
+
+servers:
+  - url: http://localhost:8000
+    description: Local development backend
+  - url: https://api.todo-app.example.com
+    description: Production backend (placeholder)
+
+security:
+  - BearerAuth: []
+
+paths:
+  /api/{user_id}/tasks:
+    get:
+      summary: List all tasks for authenticated user
+      description: |
+        Retrieves all tasks belonging to the authenticated user. The user_id in the
+        URL path must match the user_id claim in the JWT token, otherwise a 403
+        Forbidden error will be returned.
+      tags:
+        - Tasks
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: User ID from JWT token
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful response with array of tasks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+              examples:
+                emptyList:
+                  summary: No tasks
+                  value: []
+                withTasks:
+                  summary: User has tasks
+                  value:
+                    - id: "550e8400-e29b-41d4-a716-446655440000"
+                      user_id: "123e4567-e89b-12d3-a456-426614174000"
+                      title: "Complete project documentation"
+                      description: "Write comprehensive docs for the new feature"
+                      completed: false
+                      created_at: "2025-12-31T10:00:00Z"
+                      updated_at: "2025-12-31T10:00:00Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    post:
+      summary: Create a new task
+      description: |
+        Creates a new task for the authenticated user. The task will be associated
+        with the user_id from the JWT token. Title is required, description is optional.
+      tags:
+        - Tasks
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: User ID from JWT token
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTaskInput'
+            examples:
+              withDescription:
+                summary: Task with description
+                value:
+                  title: "Review pull requests"
+                  description: "Review and approve pending PRs in the main repository"
+              titleOnly:
+                summary: Task with title only
+                value:
+                  title: "Buy groceries"
+      responses:
+        '201':
+          description: Task created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/{user_id}/tasks/{task_id}:
+    get:
+      summary: Get task details
+      description: |
+        Retrieves a specific task by ID. The task must belong to the authenticated
+        user, otherwise a 404 Not Found will be returned.
+      tags:
+        - Tasks
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: User ID from JWT token
+          schema:
+            type: string
+            format: uuid
+        - name: task_id
+          in: path
+          required: true
+          description: Task ID to retrieve
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful response with task details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    put:
+      summary: Update task
+      description: |
+        Updates an existing task. Only provided fields will be updated (partial update).
+        At least one field (title or description) must be provided.
+      tags:
+        - Tasks
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: User ID from JWT token
+          schema:
+            type: string
+            format: uuid
+        - name: task_id
+          in: path
+          required: true
+          description: Task ID to update
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTaskInput'
+            examples:
+              updateTitle:
+                summary: Update only title
+                value:
+                  title: "Review pull requests (updated)"
+              updateDescription:
+                summary: Update only description
+                value:
+                  description: "Focus on security-related PRs first"
+              updateBoth:
+                summary: Update both fields
+                value:
+                  title: "Review and merge pull requests"
+                  description: "Review, approve, and merge pending PRs"
+      responses:
+        '200':
+          description: Task updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    delete:
+      summary: Delete task
+      description: |
+        Permanently deletes a task. This action cannot be undone. The task must
+        belong to the authenticated user.
+      tags:
+        - Tasks
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: User ID from JWT token
+          schema:
+            type: string
+            format: uuid
+        - name: task_id
+          in: path
+          required: true
+          description: Task ID to delete
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Task deleted successfully (no content returned)
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/{user_id}/tasks/{task_id}/complete:
+    patch:
+      summary: Toggle task completion status
+      description: |
+        Toggles the task completion status. If completed=false, sets to true.
+        If completed=true, sets to false. Returns the updated task.
+      tags:
+        - Tasks
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: User ID from JWT token
+          schema:
+            type: string
+            format: uuid
+        - name: task_id
+          in: path
+          required: true
+          description: Task ID to toggle
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Task completion status toggled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        JWT token issued by Better Auth on successful login/signup.
+        Token must be included in the Authorization header as: Bearer <token>
+        Token contains user_id and email claims, expires after 7 days.
+
+  schemas:
+    Task:
+      type: object
+      required:
+        - id
+        - user_id
+        - title
+        - completed
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique task identifier
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        user_id:
+          type: string
+          format: uuid
+          description: Owner user ID (foreign key)
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        title:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: Task title (required, non-empty)
+          example: "Complete project documentation"
+        description:
+          type: string
+          maxLength: 2000
+          description: Task description (optional, can be empty)
+          example: "Write comprehensive docs for the new feature"
+        completed:
+          type: boolean
+          description: Task completion status
+          example: false
+        created_at:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp when task was created
+          example: "2025-12-31T10:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp when task was last updated
+          example: "2025-12-31T10:00:00Z"
+
+    CreateTaskInput:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: Task title (required)
+          example: "Review pull requests"
+        description:
+          type: string
+          maxLength: 2000
+          description: Task description (optional)
+          example: "Review and approve pending PRs in the main repository"
+
+    UpdateTaskInput:
+      type: object
+      minProperties: 1
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: New task title (optional, but at least one field required)
+          example: "Review and merge pull requests"
+        description:
+          type: string
+          maxLength: 2000
+          description: New task description (optional, can be empty to clear description)
+          example: "Focus on security-related PRs first"
+
+    ApiError:
+      type: object
+      required:
+        - detail
+        - status_code
+        - error_type
+      properties:
+        detail:
+          type: string
+          description: Human-readable error message
+          example: "Task not found"
+        status_code:
+          type: integer
+          description: HTTP status code
+          example: 404
+        error_type:
+          type: string
+          description: Machine-readable error category
+          example: "not_found"
+          enum:
+            - validation_error
+            - auth_error
+            - permission_error
+            - not_found
+            - server_error
+
+  responses:
+    BadRequest:
+      description: Invalid request body or parameters
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            detail: "Title is required and cannot be empty"
+            status_code: 400
+            error_type: "validation_error"
+
+    Unauthorized:
+      description: Missing or invalid JWT token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            detail: "Authentication token is missing or invalid"
+            status_code: 401
+            error_type: "auth_error"
+
+    Forbidden:
+      description: Valid token but insufficient permissions (user_id mismatch)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            detail: "You do not have permission to access this resource"
+            status_code: 403
+            error_type: "permission_error"
+
+    NotFound:
+      description: Resource does not exist or user doesn't own it
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            detail: "Task not found"
+            status_code: 404
+            error_type: "not_found"
+
+    InternalError:
+      description: Unexpected server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          example:
+            detail: "An unexpected error occurred. Please try again later."
+            status_code: 500
+            error_type: "server_error"
+
+tags:
+  - name: Tasks
+    description: Task management operations (CRUD + completion toggle)

@@ -58,3 +58,25 @@ Thumbs.db
 htmlcov/
 *.cover
 .hypothesis/
+
+# Node.js / Next.js (Frontend)
+node_modules/
+.next/
+out/
+.cache/
+*.next
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Next.js build output
+.vercel
+.turbo
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

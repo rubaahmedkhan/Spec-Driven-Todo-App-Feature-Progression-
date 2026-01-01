@@ -169,6 +169,122 @@ CONSTITUTION.md → System rules & dev principles
 
 ---
 
+# 🟩 Phase II: Full-Stack Web Application
+
+## 🎯 Objectives
+Phase II expands the CLI app into a **full-stack web application** with:
+- **Frontend**: Next.js 15+ with TypeScript and Tailwind CSS
+- **Backend**: FastAPI with PostgreSQL database
+- **Authentication**: JWT-based secure authentication
+- **RESTful API**: Complete CRUD operations via HTTP
+
+---
+
+## 🛠 Technology Stack
+
+### Frontend
+| Tool | Purpose |
+|------|---------|
+| **Next.js 15+** | React framework with App Router |
+| **TypeScript 5+** | Type-safe JavaScript |
+| **Tailwind CSS** | Utility-first CSS framework |
+| **Better Auth** | JWT authentication library |
+
+### Backend
+| Tool | Purpose |
+|------|---------|
+| **FastAPI** | Modern Python web framework |
+| **PostgreSQL** | Relational database |
+| **SQLAlchemy 2.0+** | Python ORM |
+| **Pydantic** | Data validation |
+
+---
+
+## 🏃 Quick Start - Phase II
+
+### Prerequisites
+- Node.js 20+ and npm
+- Python 3.9+
+- PostgreSQL 13+
+
+### Frontend Setup
+
+```bash
+cd frontend
+npm install
+cp .env.example .env.local
+# Edit .env.local with your configuration
+npm run dev
+```
+
+Frontend runs on [http://localhost:3000](http://localhost:3000)
+
+### Backend Setup
+
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env
+# Edit .env with your database URL
+alembic upgrade head
+uvicorn app.main:app --reload
+```
+
+Backend runs on [http://localhost:8000](http://localhost:8000)
+
+---
+
+## 📌 Phase II Features
+
+### ✔ User Stories (Priority 1)
+1. **User Registration and Login** - Secure JWT authentication
+2. **View Tasks** - Display all personal tasks
+3. **Create Tasks** - Add new tasks with validation
+
+### ✔ User Stories (Priority 2)
+4. **Edit Tasks** - Update task title and description
+5. **Delete Tasks** - Remove tasks with confirmation
+
+### ✔ User Stories (Priority 3)
+6. **Toggle Task Completion** - Mark tasks complete/incomplete
+
+---
+
+## 📁 Phase II Project Structure
+
+```
+Todo App Feature Progression/
+├── frontend/                # Next.js web application
+│   ├── app/                # App Router pages
+│   ├── components/         # React components
+│   ├── lib/                # Utilities and API client
+│   └── README.md
+├── backend/                 # FastAPI application (future)
+│   └── README.md
+├── specs/                   # Feature specifications
+│   └── 001-frontend-web-app/
+│       ├── spec.md         # Requirements
+│       ├── plan.md         # Architecture
+│       ├── tasks.md        # Implementation tasks
+│       └── contracts/      # API contracts
+└── .specify/               # SpecKit Plus configuration
+    └── memory/
+        └── constitution.md # Project principles
+```
+
+---
+
+## 📚 Phase II Documentation
+
+- **Frontend**: See `frontend/README.md` for setup and usage
+- **Specification**: See `specs/001-frontend-web-app/spec.md`
+- **Implementation Plan**: See `specs/001-frontend-web-app/plan.md`
+- **Task Breakdown**: See `specs/001-frontend-web-app/tasks.md`
+
+---
+
 # 🤝 How To Work Using Claude Code & Spec-Kit Plus
 
 ## 1️⃣ Write Feature Specs
