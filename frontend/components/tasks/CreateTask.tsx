@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/Input'
 import { ErrorMessage } from '@/components/ui/ErrorMessage'
 import { apiClient } from '@/lib/api'
 import { validators, validateForm } from '@/lib/utils'
-import type { CreateTaskInput } from '@/lib/types'
+import type { CreateTaskInput, Priority } from '@/lib/types'
 
 interface CreateTaskProps {
   onTaskCreated: () => void
@@ -21,14 +21,17 @@ export function CreateTask({ onTaskCreated }: CreateTaskProps) {
   const [formData, setFormData] = useState<CreateTaskInput>({
     title: '',
     description: '',
+    priority: 'medium',
+    category: 'General',
+    due_date: null,
   })
   const [errors, setErrors] = useState<Record<string, string | null>>({})
   const [apiError, setApiError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
+    setFormData((prev) => ({ ...prev, [name]: value || null }))
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: null }))
     }
@@ -62,14 +65,26 @@ export function CreateTask({ onTaskCreated }: CreateTaskProps) {
     }
 
     // Success - reset form and notify parent
-    setFormData({ title: '', description: '' })
+    setFormData({
+      title: '',
+      description: '',
+      priority: 'medium',
+      category: 'General',
+      due_date: null,
+    })
     setIsOpen(false)
     onTaskCreated()
   }
 
   const handleCancel = () => {
     setIsOpen(false)
-    setFormData({ title: '', description: '' })
+    setFormData({
+      title: '',
+      description: '',
+      priority: 'medium',
+      category: 'General',
+      due_date: null,
+    })
     setErrors({})
     setApiError(null)
   }
@@ -83,8 +98,8 @@ export function CreateTask({ onTaskCreated }: CreateTaskProps) {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Create New Task</h3>
+    <div className="bg-dark-800 border border-dark-700 rounded-lg shadow-lg shadow-purple-900/10 p-6">
+      <h3 className="text-lg font-semibold text-gray-100 mb-4">Create New Task</h3>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
@@ -103,6 +118,41 @@ export function CreateTask({ onTaskCreated }: CreateTaskProps) {
           value={formData.description || ''}
           onChange={handleChange}
           placeholder="Enter task description"
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="priority" className="block text-sm font-medium text-gray-300 mb-1">
+              Priority
+            </label>
+            <select
+              id="priority"
+              name="priority"
+              value={formData.priority || 'medium'}
+              onChange={handleChange}
+              className="w-full px-3 py-2 bg-dark-800 border border-dark-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+            >
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <Input
+            label="Category"
+            name="category"
+            value={formData.category || 'General'}
+            onChange={handleChange}
+            placeholder="e.g., Work, Personal"
+          />
+        </div>
+
+        <Input
+          label="Due Date (optional)"
+          name="due_date"
+          type="date"
+          value={formData.due_date || ''}
+          onChange={handleChange}
         />
 
         {apiError && <ErrorMessage message={apiError} />}
